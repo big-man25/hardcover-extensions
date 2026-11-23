@@ -37,13 +37,29 @@ import {
 } from '../SearchFilters'
 
 const MD_DOMAIN = 'https://demonicscans.org'
-// MangaDemon currently returns chapter images from this separate CDN. Keeping
-// the origin in the compiled bundle lets permission-enforcing hosts such as
-// Hardcover disclose and approve it during installation.
-const MD_IMAGE_CDN = 'https://cdn.demoniclibs.com'
+// MangaDemon serves chapter images from several separate hosts, chosen per
+// title. Keeping every origin in the compiled bundle lets permission-enforcing
+// hosts such as Hardcover disclose and approve them during installation; a
+// page on a host missing from this list is refused by the app.
+// Observed live on November 23, 2026. The bare demoniclibs.com entry covers
+// its cdn and cdn2 subdomains.
+const MD_IMAGE_CDNS = [
+    'https://demoniclibs.com',
+    'https://mangareadon.org',
+    'https://mangafirst.org',
+    'https://mangafifth.org'
+]
+
+function isImageCDN(url: string): boolean {
+    const host = /^https:\/\/([^/?#]+)/i.exec(url)?.[1]?.toLowerCase() ?? ''
+    return MD_IMAGE_CDNS.some(origin => {
+        const allowed = origin.slice('https://'.length)
+        return host === allowed || host.endsWith(`.${allowed}`)
+    })
+}
 
 export const MangaDemonInfo: SourceInfo = {
-    version: '1.2.0',
+    version: '1.2.1',
     name: 'MangaDemon',
     icon: 'icon.png',
     author: 'Netsky',
@@ -62,7 +78,7 @@ export class MangaDemon implements SearchResultsProviding, MangaProviding, Chapt
         requestTimeout: 15000,
         interceptor: {
             interceptRequest: async (request: Request): Promise<Request> => {
-                const isImageCDNRequest = request.url.startsWith(MD_IMAGE_CDN)
+                const isImageCDNRequest = isImageCDN(request.url)
                 request.headers = {
                     ...(request.headers ?? {}),
                     ...{

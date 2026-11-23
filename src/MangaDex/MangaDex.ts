@@ -43,6 +43,10 @@ const MANGADEX_DOMAIN = 'https://mangadex.org'
 const MANGADEX_API = 'https://api.mangadex.org'
 const COVER_HOST_ROOT = 'https://uploads.mangadex.org'
 const PAGE_HOST_ROOT = 'https://mangadex.network'
+// The MangaDex API turns away requests that present a browser-style user
+// agent from a non-browser client (it answers with a redirect to an HTML page),
+// so API calls identify themselves plainly instead of using the app default.
+const MANGADEX_API_USER_AGENT = 'Hardcover/1.0 (MangaDex extension)'
 const PAGE_SIZE = 40
 const CHAPTER_PAGE_SIZE = 100
 
@@ -77,7 +81,7 @@ const HOME_SECTIONS: Array<{
 ]
 
 export const MangaDexInfo: SourceInfo = {
-    version: '1.0.0',
+    version: '1.0.1',
     name: 'MangaDex',
     icon: 'icon.png',
     author: 'Hardcover contributors',
@@ -99,7 +103,7 @@ export class MangaDex implements SearchResultsProviding, MangaProviding, Chapter
                     ...(request.headers ?? {}),
                     'accept': 'application/json',
                     'referer': `${MANGADEX_DOMAIN}/`,
-                    'user-agent': await this.requestManager.getDefaultUserAgent()
+                    'user-agent': MANGADEX_API_USER_AGENT
                 }
                 return request
             },

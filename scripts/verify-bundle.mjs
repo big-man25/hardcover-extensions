@@ -45,9 +45,9 @@ for (const source of manifest.sources) {
 
 const requiredRuntimeHosts = {
     Atsu: ['https://atsu.moe', 'https://cdn.atsu.moe'],
-    MangaDemon: ['https://cdn.demoniclibs.com'],
+    MangaDemon: ['https://demoniclibs.com', 'https://mangareadon.org', 'https://mangafirst.org', 'https://mangafifth.org'],
     MangaDex: ['https://uploads.mangadex.org', 'https://mangadex.network'],
-    McReader: ['https://imgsrv4.com'],
+    McReader: ['https://imgsrv5.com', 'https://imgsrv4.com'],
     PepperCarrot: ['https://www.peppercarrot.com'],
     WeebCentral: [
         'https://lowee.us',

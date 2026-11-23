@@ -46,6 +46,23 @@ and both previously reported Lord of Mysteries chapter IDs (`1pNA5W`, `5nDftC`).
 The checks cover novel discovery, title metadata, chapter lists, text parsing,
 and opening a chapter in a fresh runtime without a prior title-details request.
 
+MangaDemon 1.2.1 and McReader 2.1.1 declare the image hosts their sites use
+now. MangaDemon serves pages from `demoniclibs.com` (and its `cdn`/`cdn2`
+subdomains), `mangareadon.org`, `mangafirst.org`, and `mangafifth.org`,
+depending on the title; McReader moved from `imgsrv4.com` to `imgsrv5.com`.
+Hardcover refuses pages on a host an extension did not disclose, so chapters on
+the new hosts failed to open with the previous bundles. MangaDex 1.0.1
+identifies itself plainly to the MangaDex API, which answers browser-style user
+agents from non-browser clients with a redirect instead of JSON.
+
+Existing users should refresh this repository, update those three extensions,
+and approve the newly disclosed hosts when prompted.
+
+Live verification on November 23, 2026 passed for browse, search, title
+details, chapter lists, chapter pages, and a sampled page image for all six
+sources. One MangaDex chapter the API lists (One Piece 1191) is not served by
+MangaDex's own image servers and returns HTTP 404.
+
 Catalog-only sources are not published. MKissa was removed because its public
 site does not provide manga chapter reading.
 

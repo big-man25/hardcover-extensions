@@ -40,10 +40,17 @@ import {
 } from '../SearchFilters'
 
 const MCR_DOMAIN = 'https://www.mgeko.cc'
-const MCR_IMAGE_CDN = 'https://imgsrv4.com'
+// McReader moves its chapter images between numbered hosts. Every origin kept
+// in the compiled bundle is disclosed and approved at installation; a page on
+// a host missing from this list is refused by the app.
+// Observed live on November 23, 2026: pages on imgsrv5, imgsrv4 as the site's fallback.
+const MCR_IMAGE_CDNS = [
+    'https://imgsrv5.com',
+    'https://imgsrv4.com'
+]
 
 export const McReaderInfo: SourceInfo = {
-    version: '2.1.0',
+    version: '2.1.1',
     name: 'McReader',
     icon: 'icon.png',
     author: 'Netsky',
@@ -62,7 +69,7 @@ export class McReader implements SearchResultsProviding, MangaProviding, Chapter
         requestTimeout: 15000,
         interceptor: {
             interceptRequest: async (request: Request): Promise<Request> => {
-                const isImageCDNRequest = request.url.startsWith(MCR_IMAGE_CDN)
+                const isImageCDNRequest = MCR_IMAGE_CDNS.some(origin => request.url.startsWith(`${origin}/`))
                 request.headers = {
                     ...(request.headers ?? {}),
                     ...{
