@@ -15322,9 +15322,21 @@ var _Sources = (() => {
 
   // src/MangaDemon/MangaDemon.ts
   var MD_DOMAIN = "https://demonicscans.org";
-  var MD_IMAGE_CDN = "https://cdn.demoniclibs.com";
+  var MD_IMAGE_CDNS = [
+    "https://demoniclibs.com",
+    "https://mangareadon.org",
+    "https://mangafirst.org",
+    "https://mangafifth.org"
+  ];
+  function isImageCDN(url) {
+    const host = /^https:\/\/([^/?#]+)/i.exec(url)?.[1]?.toLowerCase() ?? "";
+    return MD_IMAGE_CDNS.some((origin) => {
+      const allowed = origin.slice("https://".length);
+      return host === allowed || host.endsWith(`.${allowed}`);
+    });
+  }
   var MangaDemonInfo = {
-    version: "1.2.0",
+    version: "1.2.1",
     name: "MangaDemon",
     icon: "icon.png",
     author: "Netsky",
@@ -15342,7 +15354,7 @@ var _Sources = (() => {
         requestTimeout: 15e3,
         interceptor: {
           interceptRequest: async (request) => {
-            const isImageCDNRequest = request.url.startsWith(MD_IMAGE_CDN);
+            const isImageCDNRequest = isImageCDN(request.url);
             request.headers = {
               ...request.headers ?? {},
               ...{

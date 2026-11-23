@@ -15305,9 +15305,12 @@ var _Sources = (() => {
 
   // src/McReader/McReader.ts
   var MCR_DOMAIN = "https://www.mgeko.cc";
-  var MCR_IMAGE_CDN = "https://imgsrv4.com";
+  var MCR_IMAGE_CDNS = [
+    "https://imgsrv5.com",
+    "https://imgsrv4.com"
+  ];
   var McReaderInfo = {
-    version: "2.1.0",
+    version: "2.1.1",
     name: "McReader",
     icon: "icon.png",
     author: "Netsky",
@@ -15325,7 +15328,7 @@ var _Sources = (() => {
         requestTimeout: 15e3,
         interceptor: {
           interceptRequest: async (request) => {
-            const isImageCDNRequest = request.url.startsWith(MCR_IMAGE_CDN);
+            const isImageCDNRequest = MCR_IMAGE_CDNS.some((origin) => request.url.startsWith(`${origin}/`));
             request.headers = {
               ...request.headers ?? {},
               ...{

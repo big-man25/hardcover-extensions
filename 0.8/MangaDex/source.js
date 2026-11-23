@@ -988,6 +988,7 @@ var _Sources = (() => {
   var MANGADEX_API = "https://api.mangadex.org";
   var COVER_HOST_ROOT = "https://uploads.mangadex.org";
   var PAGE_HOST_ROOT = "https://mangadex.network";
+  var MANGADEX_API_USER_AGENT = "Hardcover/1.0 (MangaDex extension)";
   var PAGE_SIZE = 40;
   var CHAPTER_PAGE_SIZE = 100;
   var HOME_SECTIONS = [
@@ -1014,7 +1015,7 @@ var _Sources = (() => {
     }
   ];
   var MangaDexInfo = {
-    version: "1.0.0",
+    version: "1.0.1",
     name: "MangaDex",
     icon: "icon.png",
     author: "Hardcover contributors",
@@ -1036,7 +1037,7 @@ var _Sources = (() => {
               ...request.headers ?? {},
               "accept": "application/json",
               "referer": `${MANGADEX_DOMAIN}/`,
-              "user-agent": await this.requestManager.getDefaultUserAgent()
+              "user-agent": MANGADEX_API_USER_AGENT
             };
             return request;
           },
