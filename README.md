@@ -116,6 +116,24 @@ MangaDex discovery through an actual reader image.
 `pnpm run verify:atsu:live` checks Atsu comic CDN images, novel discovery and
 text chapters, fresh-runtime resume, and the older-client update message.
 
+## Daily check
+
+Websites change without notice, and the tests above use saved answers. So the
+`Check Sources` workflow uses the published sources every day the way a reader
+does: it browses, searches, opens a title and its cover, lists the chapters,
+opens one, and loads its first and last page. A step has to fail three times in
+a row to count. Each broken source then gets one issue, which lists the steps
+that fail, is updated every day, and closes by itself once the source works.
+
+Some websites turn away GitHub's servers. Those steps are listed as not checked
+in the summary of the run and open no issue. `pnpm run check:sources` runs the
+same check from your own computer, where they usually work; add `--only Atsu`
+for a single source or `bundles/0.8` for a local build.
+
+GitHub pauses scheduled workflows after 60 days without a commit in a public
+repository and sends an email before it does. The **Enable workflow** button on
+the Actions page starts them again.
+
 ## Publishing
 
 Push `main` to a GitHub repository and enable GitHub Pages for the

@@ -14,7 +14,8 @@
     "pretest": "pnpm run typecheck",
     "test": "pnpm run bundle",
     "posttest": "pnpm run verify",
-    "verify": "node scripts/verify-bundle.mjs && node scripts/verify-runtime.mjs",
+    "verify": "node scripts/verify-bundle.mjs && node scripts/verify-runtime.mjs && node --test scripts/check-sources.test.mjs",
+    "check:sources": "node scripts/check-sources.mjs",
     "verify:live": "node scripts/verify-live.mjs",
     "verify:atsu:live": "node scripts/verify-atsu-live.mjs",
     "typecheck": "tsc --noEmit --noUnusedLocals false"
